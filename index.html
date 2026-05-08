@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Blooket Infinity: Mobile & PC</title>
+    <style>
+        body { 
+            background-color: #3a86ff; 
+            background-image: linear-gradient(30deg, #448aff 12%, transparent 12.5%, transparent 87%, #448aff 87.5%, #448aff), linear-gradient(150deg, #448aff 12%, transparent 12.5%, transparent 87%, #448aff 87.5%, #448aff); 
+            background-size: 60px 105px; 
+            color: white; font-family: 'Segoe UI', sans-serif; 
+            display: flex; flex-direction: row; margin: 0; height: 100vh; overflow: hidden; 
+        }
+
+        /* MOBILE FIX: Stack vertically on small screens */
+        @media (max-width: 800px) {
+            body { flex-direction: column; overflow-y: auto; }
+            .side { height: 50vh; border-right: none; border-bottom: 5px solid rgba(255,255,255,0.1); }
+            .shop { width: 100% !important; height: auto !important; }
+        }
+
+        .side { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; border-right: 5px solid rgba(255,255,255,0.1); position: relative; }
+        .shop { width: 450px; background: rgba(0, 0, 0, 0.85); padding: 20px; overflow-y: auto; height: 100%; }
+        
+        .b-coin { width: 40px; height: 40px; background: #f1c40f; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; color: #b8860b; font-weight: bold; font-size: 24px; border: 3px solid #b8860b; margin-right: 15px; }
+        .token-display { font-size: 35px; color: #f1c40f; font-weight: bold; margin-bottom: 15px; display: flex; align-items: center; }
+
+        /* THE CHICK */
+        #clicker-blook { 
+            width: 180px; height: 180px; cursor: pointer; border-radius: 35px; background-color: #f1c40f; border: 8px solid #fff; box-shadow: 0 10px 0 #ccc;
+            display: flex; align-items: center; justify-content: center; transition: transform 0.05s; position: relative;
+            touch-action: manipulation; /* Prevents double-tap zoom on iPad */
+        }
+        #clicker-blook:active { transform: scale(0.95); box-shadow: 0 5px 0 #ccc; }
+        .eyes { display: flex; gap: 30px; margin-bottom: 8px; } .eye { width: 12px; height: 12px; background: black; border-radius: 50%; } .beak { width: 0; height: 0; border-left: 15px solid transparent; border-right: 15px solid transparent; border-top: 20px solid #e67e22; }
+
+        .pack-bag { display: flex; justify-content: space-between; align-items: center; border-radius: 15px; padding: 15px; margin-bottom: 10px; cursor: pointer; border: 3px solid #fff; font-weight: bold; }
+        .pack-price { color: #f1c40f; background: rgba(0,0,0,0.3); padding: 4px 8px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+
+    <div class="side">
+        <div class="token-display"><div class="b-coin">B</div> <span id="tokens">0</span></div>
+        <div id="clicker-blook" onclick="clickBlook()">
+            <div class="eyes"><div class="eye"></div><div class="eye"></div></div>
+            <div class="beak"></div>
+        </div>
+        <p>Tokens Per Sec: <span id="tps">0</span></p>
+    </div>
+
+    <div class="shop">
+        <h2 style="color: #f1c40f;">MARKET BAGS</h2>
+        <div class="pack-bag" style="background:#8e44ad;" onclick="openPack(20)"><span>Medieval</span> <span class="pack-price">20 B</span></div>
+        <div class="pack-bag" style="background:#2ecc71;" onclick="openPack(25)"><span>Bug Pack</span> <span class="pack-price">25 B</span></div>
+        <div class="pack-bag" style="background:#e74c3c;" onclick="openPack(25)"><span>Spooky Pack</span> <span class="pack-price">25 B</span></div>
+        <div class="pack-bag" style="background:#c0392b;" onclick="openPack(1000000)"><span>RETIRED MUSEUM</span> <span class="pack-price">1M B</span></div>
+        <hr>
+        <h3>Collection</h3>
+        <div id="collection" style="font-size: 14px;"></div>
+    </div>
+
+    <script>
+        let tokens = 0; let tps = 0;
+        function clickBlook() { tokens += 1; update(); }
+        function openPack(cost) {
+            if (tokens >= cost) {
+                tokens -= cost;
+                let roll = Math.random() * 100;
+                let rarity = roll < 1.6 ? "CHROMA" : roll < 4 ? "LEGENDARY" : "Common";
+                tps += rarity === "CHROMA" ? 500 : rarity === "LEGENDARY" ? 100 : 5;
+                alert("Pulled: " + rarity);
+                update();
+            } else { alert("Not enough B-Tokens!"); }
+        }
+        function update() {
+            document.getElementById('tokens').innerText = Math.floor(tokens).toLocaleString();
+            document.getElementById('tps').innerText = tps;
+        }
+        setInterval(() => { tokens += tps; update(); }, 1000);
+    </script>
+</body>
+</html>
